@@ -29,7 +29,10 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
             vec![
                 SectionSpec {
                     title_key: "settings-section-display",
-                    items: vec![enum_select(&module.display_mode), toggle(&module.show_hidden)],
+                    items: vec![
+                        enum_select(&module.display_mode),
+                        toggle(&module.show_hidden),
+                    ],
                 },
                 SectionSpec {
                     title_key: "settings-section-sizing",
