@@ -152,7 +152,7 @@ show = false
 
 Bar module name. Built-in modules or custom modules with a `custom-<id>` pattern.
 
-One of: `"battery"`, `"bluetooth"`, `"brightness"`, `"cava"`, `"clock"`, `"cpu"`, `"dashboard"`, `"hyprland-workspaces"`, `"hyprsunset"`, `"idle-inhibit"`, `"keybind-mode"`, `"keyboard-input"`, `"media"`, `"mango-workspaces"`, `"microphone"`, `"netstat"`, `"network"`, `"niri-workspaces"`, `"notifications"`, `"power"`, `"ram"`, `"separator"`, `"storage"`, `"systray"`, `"updates"`, `"volume"`, `"weather"`, `"window-title"`, `"world-clock"`.
+One of: `"battery"`, `"bluetooth"`, `"brightness"`, `"cava"`, `"clock"`, `"cpu"`, `"dashboard"`, `"ext-workspaces"`, `"hyprland-workspaces"`, `"hyprsunset"`, `"idle-inhibit"`, `"keybind-mode"`, `"keyboard-input"`, `"media"`, `"mango-workspaces"`, `"microphone"`, `"netstat"`, `"network"`, `"niri-workspaces"`, `"notifications"`, `"power"`, `"ram"`, `"separator"`, `"storage"`, `"systray"`, `"updates"`, `"volume"`, `"weather"`, `"window-title"`, `"world-clock"`.
 
 String matching `^custom-[a-z0-9-]+$`.
 
@@ -305,6 +305,21 @@ Best for commands that complete quickly and return current state
 Best for event-driven updates without polling overhead
 (e.g., `pactl subscribe`, `inotifywait`, `tail -f`).
 Configure `restart-policy` to control restarts after exit. |
+
+## ExtWorkspaceMap {#ext-workspace-map}
+
+Per-workspace icon and color overrides, keyed by workspace name.
+
+`ext-workspace-v1` does not guarantee a stable numeric id, so unlike
+`hyprland-workspaces`/`niri-workspaces` this is keyed by name only.
+
+### Example
+
+```toml
+[modules.ext-workspaces.workspace-map]
+web = { icon = "ld-globe-symbolic", color = "#4a90d9" }
+"1" = { label = "Term" }
+```
 
 ## FitMode {#fit-mode}
 

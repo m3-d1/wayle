@@ -87,6 +87,7 @@ export default defineConfig({
             { text: 'cpu', link: '/config/modules/cpu' },
             { text: 'custom', link: '/config/modules/custom' },
             { text: 'dashboard', link: '/config/modules/dashboard' },
+            { text: 'ext-workspaces', link: '/config/modules/ext-workspaces' },
             { text: 'hyprland-workspaces', link: '/config/modules/hyprland-workspaces' },
             { text: 'hyprsunset', link: '/config/modules/hyprsunset' },
             { text: 'idle-inhibit', link: '/config/modules/idle-inhibit' },

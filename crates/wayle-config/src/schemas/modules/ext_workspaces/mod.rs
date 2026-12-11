@@ -48,10 +48,11 @@ impl<'a> IntoIterator for &'a ExtWorkspaceMap {
     }
 }
 
-/// Workspace switcher backed by the generic `ext-workspace-v1` Wayland
-/// protocol. Works on any compositor advertising `ext_workspace_manager_v1`
-/// (e.g. Sway), unlike the compositor-specific `hyprland-workspaces` and
-/// `niri-workspaces` modules.
+/// Workspace indicators for any compositor with `ext-workspace-v1`.
+///
+/// Backed by the generic `ext-workspace-v1` Wayland protocol. Works on any
+/// compositor advertising `ext_workspace_manager_v1` (e.g. Sway), unlike the
+/// compositor-specific `hyprland-workspaces` and `niri-workspaces` modules.
 ///
 /// The protocol carries no window list, so there is no occupied/empty
 /// distinction or per-window app icons here - only the active/urgent/hidden
