@@ -28,6 +28,7 @@ mod storage;
 mod systray;
 mod volume;
 mod weather;
+mod window_switcher;
 mod window_title;
 mod world_clock;
 
@@ -65,6 +66,7 @@ pub(crate) fn factories() -> Vec<fn(&Config) -> LeafEntry> {
         systray::entry,
         volume::entry,
         weather::entry,
+        window_switcher::entry,
         window_title::entry,
         world_clock::entry,
     ]

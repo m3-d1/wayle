@@ -103,6 +103,7 @@ settings-nav-storage = Storage
 settings-nav-systray = System Tray
 settings-nav-volume = Volume
 settings-nav-weather = Weather
+settings-nav-window-switcher = Window Switcher
 settings-nav-window-title = Window Title
 settings-nav-world-clock = World Clock
 
@@ -178,6 +179,8 @@ settings-page-systray = System Tray
 settings-page-volume = Volume
     .breadcrumb = Modules
 settings-page-weather = Weather
+    .breadcrumb = Modules
+settings-page-window-switcher = Window Switcher
     .breadcrumb = Modules
 settings-page-window-title = Window Title
     .breadcrumb = Modules

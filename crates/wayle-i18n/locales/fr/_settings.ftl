@@ -101,6 +101,7 @@ settings-nav-storage = Stockage
 settings-nav-systray = Zone de notification
 settings-nav-volume = Volume
 settings-nav-weather = Météo
+settings-nav-window-switcher = Sélecteur de fenêtres
 settings-nav-window-title = Titre de fenêtre
 settings-nav-world-clock = Horloge mondiale
 
@@ -172,6 +173,8 @@ settings-page-systray = Zone de notification
 settings-page-volume = Volume
     .breadcrumb = Modules
 settings-page-weather = Météo
+    .breadcrumb = Modules
+settings-page-window-switcher = Sélecteur de fenêtres
     .breadcrumb = Modules
 settings-page-window-title = Titre de fenêtre
     .breadcrumb = Modules
