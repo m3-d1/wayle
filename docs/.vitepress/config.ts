@@ -107,6 +107,7 @@ export default defineConfig({
             { text: 'systray', link: '/config/modules/systray' },
             { text: 'volume', link: '/config/modules/volume' },
             { text: 'weather', link: '/config/modules/weather' },
+            { text: 'window-switcher', link: '/config/modules/window-switcher' },
             { text: 'window-title', link: '/config/modules/window-title' },
             { text: 'world-clock', link: '/config/modules/world-clock' },
           ],

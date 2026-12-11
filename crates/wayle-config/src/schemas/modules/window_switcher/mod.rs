@@ -10,9 +10,10 @@ use crate::{
     schemas::styling::{ColorValue, CssToken},
 };
 
-/// Open-window counter with a dropdown listing every window, backed by the
-/// generic `wlr-foreign-toplevel-management-unstable-v1` Wayland protocol.
-/// Works on any wlroots-based compositor (e.g. Sway).
+/// Open-window counter with a dropdown to switch between windows.
+///
+/// Backed by the generic `wlr-foreign-toplevel-management-unstable-v1`
+/// Wayland protocol. Works on any wlroots-based compositor (e.g. Sway).
 ///
 /// Distinct from `window-title`, which only displays the currently focused
 /// window's title and has no list/switcher of its own.

@@ -57,6 +57,7 @@ Modules appear inside `[[bar.layout]]` arrays. Each row links to the full refere
 | [`systray`](/config/modules/systray) | System tray icons via the StatusNotifierItem protocol. |
 | [`volume`](/config/modules/volume) | Output volume control with a dropdown for device and app volumes. |
 | [`weather`](/config/modules/weather) | Current conditions with hourly and daily forecasts in a dropdown. |
+| [`window-switcher`](/config/modules/window-switcher) | Open-window counter with a dropdown to switch between windows. |
 | [`window-title`](/config/modules/window-title) | Active window title with optional app-icon prefix. |
 | [`world-clock`](/config/modules/world-clock) | Multiple timezones shown together in a dropdown. |
 
