@@ -57,6 +57,15 @@ pub struct WindowSwitcherConfig {
     #[default(Vec::new())]
     pub ignore_app_id: ConfigProperty<Vec<String>>,
 
+    /// Shell command run each time the dropdown closes from a row click,
+    /// Return or Escape. Empty by default.
+    ///
+    /// Use it to leave a compositor binding mode that drives keyboard
+    /// cycling, for example `swaymsg mode default` on Sway.
+    #[serde(rename = "close-command")]
+    #[default(String::new())]
+    pub close_command: ConfigProperty<String>,
+
     /// Display border around button.
     #[serde(rename = "border-show")]
     #[default(false)]

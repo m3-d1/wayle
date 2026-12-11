@@ -1,8 +1,9 @@
 //! Window switcher dropdown: lists every open window, click-to-activate,
-//! or Mod1+Tab/Tab to cycle and Return to confirm (see `~/.config/sway/config`
-//! for the bindings - a `mode` block is required because Sway never fires a
-//! binding for a bare modifier press or release once another key has been
-//! pressed while it was held).
+//! or cycle with a key and confirm with Return through `wayle window`
+//! commands bound in the compositor. On Sway these bindings need a `mode`
+//! block, because Sway never fires a binding for a bare modifier press or
+//! release once another key has been pressed while it was held. Set
+//! `close-command` to leave that mode when the dropdown closes.
 
 mod factory;
 mod messages;

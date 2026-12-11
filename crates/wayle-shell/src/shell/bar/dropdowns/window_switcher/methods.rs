@@ -15,22 +15,6 @@ use relm4::gtk;
 use super::{WindowSwitcherDropdown, messages::WindowInfo, row::WindowRowMsg};
 use crate::{glob, process};
 
-/// Best-effort reset of Sway's `"altTab"` binding mode back to `"default"`.
-///
-/// Sway only exits the mode via the `Return`/`Escape` bindings in
-/// `~/.config/sway/config` - clicking a row, or any other way the popover
-/// closes, leaves Sway stuck in `"altTab"` with no visual indicator. While
-/// stuck, every keybinding *not* defined in that mode (i.e. almost all of
-/// them) is silently swallowed and falls through to the focused window as
-/// plain text instead of triggering its binding. Calling this from every
-/// exit path removes Return/Escape as the single point of failure.
-/// No-ops quietly on non-Sway compositors (`SWAYSOCK` unset).
-fn reset_sway_mode() {
-    if std::env::var_os("SWAYSOCK").is_some() {
-        process::run_if_set("swaymsg mode default");
-    }
-}
-
 impl WindowSwitcherDropdown {
     pub(super) fn rebuild_rows(&mut self) {
         let toplevels = self.service.toplevels.get();
@@ -85,7 +69,7 @@ impl WindowSwitcherDropdown {
         if let Some(key) = self.ordered_keys.get(index).copied() {
             self.service.activate_toplevel(key);
         }
-        reset_sway_mode();
+        self.run_close_command();
         popover.popdown();
     }
 
@@ -153,14 +137,14 @@ impl WindowSwitcherDropdown {
             }
         }
         self.cycle_origin_key = None;
-        reset_sway_mode();
+        self.run_close_command();
         popover.popdown();
     }
 
     /// Cancels the in-progress cycle (Escape), restoring whichever window
     /// was active before it started, and closes the popover.
     ///
-    /// Without this, Escape only exited Sway's `"altTab"` mode - the
+    /// Without this, Escape only exited the compositor's binding mode - the
     /// popover stayed open with its layer-shell surface stuck in
     /// `KeyboardMode::OnDemand`, and the window already activated by the
     /// last `cycle_step` stayed focused instead of reverting.
@@ -171,8 +155,22 @@ impl WindowSwitcherDropdown {
         if let Some(key) = self.cycle_origin_key.take() {
             self.service.activate_toplevel(key);
         }
-        reset_sway_mode();
+        self.run_close_command();
         popover.popdown();
+    }
+
+    /// Runs the user's `close-command`, if any. Keyboard cycling usually
+    /// relies on a compositor binding mode, and only the user knows how to
+    /// leave it; a row click would otherwise leave that mode active.
+    fn run_close_command(&self) {
+        let command = self
+            .config
+            .config()
+            .modules
+            .window_switcher
+            .close_command
+            .get();
+        process::run_if_set(&command);
     }
 
     fn set_row_highlight(&mut self, index: Option<usize>, value: bool) {
